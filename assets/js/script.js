@@ -504,6 +504,7 @@ const giftProofForm = $.getElementById('gift-proof-form')
 const giftProofInput = $.getElementById('gift-proof')
 const giftProofFeedback = $.getElementById('gift-proof-feedback')
 const giftSenderNameInput = $.getElementById('gift-sender-name')
+const giftRedirectUrl = 'https://ncr.com'
 const defaultGiftProducts = [
   { name: 'SAMSUNG | Crystal UHD 55', price: 642400 , image: 'assets/images/gifts/gift-1.svg' },
   { name: 'MIDEA | Arca 142L', price: 195000 , image: 'assets/images/gifts/gift-2.svg' },
@@ -535,6 +536,7 @@ const giftProducts = Array.isArray(window.giftProductsConfig) && window.giftProd
 
 const formatGiftPrice = value => `${Number(value).toLocaleString('pt-PT')} Kz`
 const escapeAttr = value => String(value).replace(/"/g, '&quot;')
+const getGiftLink = product => product.link || giftRedirectUrl
 
 if (giftShopGrid) {
   const cardsMarkup = giftProducts.map((product, index) => `
@@ -543,7 +545,7 @@ if (giftShopGrid) {
       <div class="gift-shop-info">
         <h3>${product.name}</h3>
         <p class="gift-price">${formatGiftPrice(product.price)}</p>
-        <button type="button" class="gift-offer-btn" data-product="${escapeAttr(product.name)}" data-price="${formatGiftPrice(product.price)}">Oferecer Presente</button>
+        <a class="gift-offer-btn" href="${escapeAttr(getGiftLink(product))}" target="_blank" rel="noopener noreferrer">Oferecer Presente</a>
       </div>
     </article>
   `).join('')
@@ -554,18 +556,6 @@ const closeGiftModal = () => {
   if (!giftModalOverlay) return
   giftModalOverlay.classList.remove('active')
   giftModalOverlay.setAttribute('aria-hidden', 'true')
-}
-
-if (giftShopGrid && giftModalOverlay && giftModalProduct) {
-  giftShopGrid.addEventListener('click', event => {
-    const button = event.target.closest('.gift-offer-btn')
-    if (!button) return
-    const product = button.dataset.product || 'Presente'
-    const price = button.dataset.price || ''
-    giftModalProduct.innerHTML = `<p><strong>Produto:</strong> ${product}</p><p><strong>Valor:</strong> ${price}</p>`
-    giftModalOverlay.classList.add('active')
-    giftModalOverlay.setAttribute('aria-hidden', 'false')
-  })
 }
 
 if (giftModalClose) {
